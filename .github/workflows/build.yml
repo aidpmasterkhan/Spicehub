@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: unzip -o SpiceHub-android.zip -d project
+      - run: unzip -o SpiceDemand-android.zip -d project
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
@@ -20,7 +20,7 @@ jobs:
       - run: gradle assembleDebug --no-daemon
         working-directory: project
       - run: |
-          cp project/app/build/outputs/apk/debug/app-debug.apk SpiceHub.apk
-          gh release create "v${{ github.run_number }}" SpiceHub.apk --title "SpiceHub ${{ github.run_number }}" --notes "APK"
+          cp project/app/build/outputs/apk/debug/app-debug.apk SpiceDemand.apk
+          gh release create "v${{ github.run_number }}" SpiceDemand.apk --title "Spice Demand ${{ github.run_number }}" --notes "APK"
         env:
           GH_TOKEN: ${{ github.token }}
